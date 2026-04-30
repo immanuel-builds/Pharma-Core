@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="drug-profile">
+  <header class="page-head">
+    <div>
+      <h1 style="font-size: 32px; margin-bottom: 8px;">Substance Comparison</h1>
+      <p class="muted">Side-by-side analysis of pharmacological profiles and clinical risk.</p>
+    </div>
+  </header>
+
+  <section class="panel" style="padding: 40px; background: var(--bg-surface);">
+    <form class="compare-form" action="{{ url_for('main.compare') }}" method="get" style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 200px;">
+        <input name="d1" placeholder="First Drug" value="{{ request.args.get('d1', '') }}" style="width: 100%; padding: 16px; border-radius: 12px; background: var(--bg-dark); color: white; border: 1px solid var(--border); outline: none;" />
+      </div>
+      <div style="font-weight: 700; color: var(--accent-blue);">VS</div>
+      <div style="flex: 1; min-width: 200px;">
+        <input name="d2" placeholder="Second Drug" value="{{ request.args.get('d2', '') }}" style="width: 100%; padding: 16px; border-radius: 12px; background: var(--bg-dark); color: white; border: 1px solid var(--border); outline: none;" />
+      </div>
+      <button type="submit" class="btn" style="background: var(--accent-blue); color: white; border: none; padding: 16px 32px; border-radius: 12px; font-weight: 700; cursor: pointer;">Analyze Comparison</button>
+    </form>
+  </section>
+
+  {% if data %}
+  <div class="panel" style="padding: 0; overflow: hidden; border: none;">
+    <div style="display: grid; grid-template-columns: 140px 1fr 1fr; background: var(--border); gap: 1px;">
+      <!-- Header Row -->
+      <div style="background: rgba(255,255,255,0.03); padding: 24px; font-size: 12px; font-weight: 800; color: var(--accent-blue); text-transform: uppercase;">Metric</div>
+      <div style="background: var(--bg-surface); padding: 24px; text-align: center;">
+        {% if data.drug1 %}
+          <div style="font-size: 24px; font-weight: 700; margin-bottom: 8px;">{{ data.drug1.drug.name }}</div>
+          <div class="risk-badge {{ data.drug1.risk_level }}">{{ data.drug1.risk_level|upper }}</div>
+        {% else %}
+          <div style="color: var(--accent-red); font-weight: 600;">Not Found</div>
+        {% endif %}
+      </div>
+      <div style="background: var(--bg-surface); padding: 24px; text-align: center;">
+        {% if data.drug2 %}
+          <div style="font-size: 24px; font-weight: 700; margin-bottom: 8px;">{{ data.drug2.drug.name }}</div>
+          <div class="risk-badge {{ data.drug2.risk_level }}">{{ data.drug2.risk_level|upper }}</div>
+        {% else %}
+          <div style="color: var(--accent-red); font-weight: 600;">Not Found</div>
+        {% endif %}
+      </div>
+
+      <!-- Mechanism -->
+      <div style="background: rgba(255,255,255,0.03); padding: 20px; font-size: 13px; font-weight: 600; color: var(--text-muted);">Mechanism</div>
+      <div style="background: var(--bg-light-card); color: var(--text-primary); padding: 20px; font-size: 15px;">{{ data.drug1.drug.mechanism_of_action or "-" if data.drug1 else "-" }}</div>
+      <div style="background: var(--bg-light-card); color: var(--text-primary); padding: 20px; font-size: 15px;">{{ data.drug2.drug.mechanism_of_action or "-" if data.drug2 else "-" }}</div>
+
+      <!-- Half-life -->
+      <div style="background: rgba(255,255,255,0.03); padding: 20px; font-size: 13px; font-weight: 600; color: var(--text-muted);">Half-life</div>
+      <div style="background: var(--bg-light-card); color: var(--text-primary); padding: 20px; font-size: 15px; font-weight: 700;">{{ data.drug1.drug.half_life_hours ~ "h" if data.drug1 and data.drug1.drug.half_life_hours else "-" }}</div>
+      <div style="background: var(--bg-light-card); color: var(--text-primary); padding: 20px; font-size: 15px; font-weight: 700;">{{ data.drug2.drug.half_life_hours ~ "h" if data.drug2 and data.drug2.drug.half_life_hours else "-" }}</div>
+
+      <!-- Toxicity -->
+      <div style="background: rgba(255,255,255,0.03); padding: 20px; font-size: 13px; font-weight: 600; color: var(--text-muted);">Toxicity</div>
+      <div style="background: var(--bg-light-card); color: var(--text-primary); padding: 20px; font-size: 15px;">
+        {% if data.drug1 %}
+          <span class="risk-{{ data.drug1.drug.toxicity_level }}">{{ data.drug1.drug.toxicity_level|upper }}</span>
+        {% else %}-{% endif %}
+      </div>
+      <div style="background: var(--bg-light-card); color: var(--text-primary); padding: 20px; font-size: 15px;">
+        {% if data.drug2 %}
+          <span class="risk-{{ data.drug2.drug.toxicity_level }}">{{ data.drug2.drug.toxicity_level|upper }}</span>
+        {% else %}-{% endif %}
+      </div>
+
+      <!-- Indications -->
+      <div style="background: rgba(255,255,255,0.03); padding: 20px; font-size: 13px; font-weight: 600; color: var(--text-muted);">Indications</div>
+      <div style="background: var(--bg-light-card); color: var(--text-primary); padding: 20px; font-size: 14px;">{{ data.drug1.drug.indications or "-" if data.drug1 else "-" }}</div>
+      <div style="background: var(--bg-light-card); color: var(--text-primary); padding: 20px; font-size: 14px;">{{ data.drug2.drug.indications or "-" if data.drug2 else "-" }}</div>
+    </div>
+  </div>
+  {% elif request.args.get('d1') %}
+    <div class="panel" style="text-align: center; border-style: dashed; color: var(--text-muted);">
+      Please enter two substance names to generate a side-by-side comparison.
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  anime({
+    targets: ".panel, .compare-grid > *",
+    translateY: [20, 0],
+    opacity: [0, 1],
+    delay: anime.stagger(40),
+    duration: 600,
+    easing: "easeOutQuad"
+  });
+</script>
+{% endblock %}

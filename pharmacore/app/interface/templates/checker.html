@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Interaction Lab Header -->
+<header style="margin-bottom: 48px;">
+  <h2 style="font-size: 40px; font-family: var(--font-display); font-weight: 800;">Interaction Laboratory</h2>
+  <p style="color: var(--text-muted); font-size: 16px; margin-top: 8px;">High-precision safety engine for real-time substance cross-referencing and metabolic analysis.</p>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px;">
+  
+  <!-- Main Analysis Console -->
+  <div class="card-elite" style="grid-column: span 8; padding: 40px;">
+    <div style="display: grid; grid-template-columns: 1fr 48px 1fr; gap: 24px; align-items: center; margin-bottom: 48px;">
+      <div>
+        <p style="font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px;">Substance Alpha</p>
+        <div style="position: relative;">
+          <span class="material-symbols-rounded" style="position: absolute; left: 16px; top: 14px; color: var(--text-muted);">science</span>
+          <input type="text" class="input-elite" style="padding-left: 48px;" placeholder="e.g. Warfarin">
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 24px;">
+        <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--primary-soft); display: flex; align-items: center; justify-content: center; color: var(--primary);">
+          <span class="material-symbols-rounded">swap_horiz</span>
+        </div>
+      </div>
+      <div>
+        <p style="font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px;">Substance Beta</p>
+        <div style="position: relative;">
+          <span class="material-symbols-rounded" style="position: absolute; left: 16px; top: 14px; color: var(--text-muted);">biotech</span>
+          <input type="text" class="input-elite" style="padding-left: 48px;" placeholder="e.g. Ibuprofen">
+        </div>
+      </div>
+    </div>
+    <button class="btn-elite" style="width: 100%; padding: 18px; display: flex; align-items: center; justify-content: center; gap: 12px;">
+      <span class="material-symbols-rounded">analytics</span> Run Clinical Analysis
+    </button>
+  </div>
+
+  <!-- Severity Index (Image 4 Right) -->
+  <div class="card-elite" style="grid-column: span 4; border-left: 8px solid var(--error); padding: 40px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+    <p style="font-size: 12px; font-weight: 800; color: var(--error); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px;">Severity Index</p>
+    <div style="position: relative; margin-bottom: 24px;">
+       <h3 style="font-size: 80px; font-weight: 800; color: var(--text-main); font-family: var(--font-display);">92%</h3>
+       <div style="position: absolute; inset: -20px; border: 4px solid var(--bg-app); border-top-color: var(--error); border-radius: 50%; transform: rotate(45deg);"></div>
+    </div>
+    <div style="background: #fef2f2; border: 1px solid #fee2e2; border-radius: 12px; padding: 12px 24px; color: var(--error); font-weight: 800; font-size: 13px; text-transform: uppercase; margin-bottom: 24px;">
+      Critical Contraindication
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Combined administration poses high risk of gastrointestinal hemorrhage.</p>
+  </div>
+
+  <!-- Detailed Metabolic Breakdown -->
+  <div class="card-elite" style="grid-column: span 4; padding: 32px;">
+     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+       <h4 style="font-size: 20px; font-weight: 800;">Warfarin</h4>
+       <span class="material-symbols-rounded" style="color: var(--primary);">monitoring</span>
+     </div>
+     <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; justify-content: space-between; font-size: 13px;">
+          <span style="color: var(--text-muted);">Half-life</span>
+          <span style="font-weight: 700;">20 - 60 Hours</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px;">
+          <span style="color: var(--text-muted);">Metabolic Pathway</span>
+          <span style="font-weight: 700;">CYP2C9 / CYP3A4</span>
+        </div>
+     </div>
+     <div style="margin-top: 32px;">
+       <p style="font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Mechanism</p>
+       <p style="font-size: 13px; line-height: 1.6; color: var(--text-main);">Inhibits Vitamin K epoxide reductase, depleting functional Vitamin K.</p>
+     </div>
+  </div>
+
+  <div class="card-elite" style="grid-column: span 4; padding: 32px;">
+     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+       <h4 style="font-size: 20px; font-weight: 800;">Ibuprofen</h4>
+       <span class="material-symbols-rounded" style="color: var(--primary);">water_drop</span>
+     </div>
+     <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; justify-content: space-between; font-size: 13px;">
+          <span style="color: var(--text-muted);">Half-life</span>
+          <span style="font-weight: 700;">2 Hours</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px;">
+          <span style="color: var(--text-muted);">Metabolic Pathway</span>
+          <span style="font-weight: 700;">CYP2C9</span>
+        </div>
+     </div>
+     <div style="margin-top: 32px;">
+       <p style="font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Mechanism</p>
+       <p style="font-size: 13px; line-height: 1.6; color: var(--text-main);">Non-selective inhibitor of cyclooxygenase enzymes (COX-1 and COX-2).</p>
+     </div>
+  </div>
+
+  <!-- Conflict Visualization (Image 4 Right Bottom) -->
+  <div class="card-elite" style="grid-column: span 4; padding: 32px; background: #f8fafc; border: 1px solid var(--border);">
+     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+       <h4 style="font-size: 14px; font-weight: 800; text-transform: uppercase; color: var(--text-muted);">Conflict Visualization</h4>
+       <span class="material-symbols-rounded" style="color: var(--primary);">hub</span>
+     </div>
+     <div style="height: 140px; position: relative; display: flex; align-items: center; justify-content: center;">
+        <div style="width: 200px; height: 2px; background: #dc2626; position: absolute; top: 50%;"></div>
+        <div style="display: flex; gap: 120px; position: relative; z-index: 10;">
+           <div style="width: 32px; height: 32px; border: 3px solid var(--primary); border-radius: 50%; background: white;"></div>
+           <div style="width: 32px; height: 32px; border: 3px solid var(--primary); border-radius: 50%; background: white;"></div>
+        </div>
+        <div style="position: absolute; top: 30%; font-size: 9px; font-weight: 800; color: var(--error);">CYP2C9 COMPETITION</div>
+     </div>
+     <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 11px;">
+           <div style="width: 8px; height: 8px; background: var(--error); border-radius: 50%;"></div>
+           <span style="font-weight: 700;">Substrate Competition Identified</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 11px;">
+           <div style="width: 8px; height: 8px; background: var(--primary); border-radius: 50%;"></div>
+           <span style="font-weight: 700;">Primary Metabolic Node</span>
+        </div>
+     </div>
+  </div>
+
+  <!-- Pathway Analysis Table -->
+  <div class="card-elite" style="grid-column: span 12; padding: 0; overflow: hidden;">
+    <div style="padding: 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+      <h4 style="font-size: 18px; font-weight: 800;">Pathway Analysis</h4>
+      <button style="background: none; border: none; color: var(--primary); font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+        <span class="material-symbols-rounded" style="font-size: 18px;">download</span> Export PDF Report
+      </button>
+    </div>
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead style="background: #f8fafc; border-bottom: 1px solid var(--border);">
+        <tr>
+          <th style="padding: 16px 24px; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Bio-Marker</th>
+          <th style="padding: 16px 24px; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Alpha Status</th>
+          <th style="padding: 16px 24px; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Beta Status</th>
+          <th style="padding: 16px 24px; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Clinical Impact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid var(--border);">
+          <td style="padding: 20px 24px; font-weight: 700;">Albumin Binding</td>
+          <td style="padding: 20px 24px; color: var(--text-muted);">99% Protein Bound</td>
+          <td style="padding: 20px 24px; color: var(--text-muted);">99% Protein Bound</td>
+          <td style="padding: 20px 24px;"><span class="risk-badge" style="background: #ecfdf5; color: #059669;">DISPLACEMENT RISK</span></td>
+        </tr>
+        <tr>
+          <td style="padding: 20px 24px; font-weight: 700;">Renal Clearance</td>
+          <td style="padding: 20px 24px; color: var(--text-muted);">Negligible</td>
+          <td style="padding: 20px 24px; color: var(--text-muted);">Primary Pathway</td>
+          <td style="padding: 20px 24px;"><span class="risk-badge" style="background: #eff6ff; color: var(--primary);">LOW CONFLICT</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

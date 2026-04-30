@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PharmaStream | Clinical Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+<body>
+  
+  <aside class="sidebar-elite">
+    <div style="padding: 0 24px; margin-bottom: 48px;">
+       <div style="display: flex; align-items: center; gap: 12px;">
+         <div style="width: 32px; height: 32px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+           <span class="material-symbols-rounded" style="font-size: 20px;">medication</span>
+         </div>
+         <div>
+           <h1 style="font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--primary);">PharmaStream</h1>
+           <p style="font-size: 9px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Clinical Intelligence</p>
+         </div>
+       </div>
+    </div>
+
+    <nav style="display: flex; flex-direction: column;">
+      <a href="{{ url_for('main.home') }}" class="nav-item-elite {{ 'active' if request.endpoint == 'main.home' }}">
+        <span class="material-symbols-rounded" style="margin-right: 16px;">grid_view</span> Home
+      </a>
+      <a href="{{ url_for('store.index') }}" class="nav-item-elite {{ 'active' if request.endpoint and 'store' in request.endpoint }}">
+        <span class="material-symbols-rounded" style="margin-right: 16px;">medication</span> Medicine
+      </a>
+      <a href="#" class="nav-item-elite">
+        <span class="material-symbols-rounded" style="margin-right: 16px;">category</span> Categories
+      </a>
+      <a href="{{ url_for('diagnostics.tests') }}" class="nav-item-elite {{ 'active' if request.endpoint and 'diagnostics' in request.endpoint }}">
+        <span class="material-symbols-rounded" style="margin-right: 16px;">biotech</span> Lab Tests
+      </a>
+      <a href="{{ url_for('user.records') }}" class="nav-item-elite {{ 'active' if request.endpoint and 'records' in request.endpoint }}">
+        <span class="material-symbols-rounded" style="margin-right: 16px;">description</span> Health Records
+      </a>
+      <a href="{{ url_for('interactions.page') }}" class="nav-item-elite {{ 'active' if request.endpoint and 'interactions' in request.endpoint }}">
+        <span class="material-symbols-rounded" style="margin-right: 16px;">security</span> Safety Checker
+      </a>
+      <a href="{{ url_for('user.orders') }}" class="nav-item-elite {{ 'active' if request.endpoint and 'orders' in request.endpoint }}">
+        <span class="material-symbols-rounded" style="margin-right: 16px;">shopping_bag</span> My Orders
+      </a>
+      <a href="{{ url_for('user.wallet') }}" class="nav-item-elite {{ 'active' if request.endpoint and 'wallet' in request.endpoint }}">
+        <span class="material-symbols-rounded" style="margin-right: 16px;">account_balance_wallet</span> Wallet
+      </a>
+      <a href="{{ url_for('user.settings') }}" class="nav-item-elite {{ 'active' if request.endpoint and 'settings' in request.endpoint }}">
+        <span class="material-symbols-rounded" style="margin-right: 16px;">settings</span> Settings
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main-elite">
+    <header class="header-elite">
+      <div style="flex: 1; display: flex; align-items: center; position: relative;">
+        <span class="material-symbols-rounded" style="position: absolute; left: 16px; color: var(--text-muted); font-size: 20px;">search</span>
+        <input type="text" class="input-elite" style="padding-left: 52px; background: #f8fafc; border: none; max-width: 500px;" placeholder="Search clinical inventory, chemical formulas, or brands...">
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 24px;">
+        <span class="material-symbols-rounded" style="color: var(--text-muted); cursor: pointer;">notifications</span>
+        <span class="material-symbols-rounded" style="color: var(--text-muted); cursor: pointer;">help</span>
+        <div style="width: 1px; height: 32px; background: var(--border);"></div>
+        <div style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+          <div style="text-align: right;">
+            <p style="font-size: 14px; font-weight: 700;">Dr. Aris Thorne</p>
+            <p style="font-size: 11px; color: var(--text-muted);">Head Pharmacist</p>
+          </div>
+          <div style="width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid white; box-shadow: var(--shadow-sm);">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=100" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-elite">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

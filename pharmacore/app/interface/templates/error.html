@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="state {{ res.status }}">
+    {% if res.status == "not_found" %}
+      Data not found. {{ res.meta.data_note }}
+    {% else %}
+      Something went wrong. {{ res.meta.data_note or "Please try again." }}
+    {% endif %}
+  </div>
+{% endblock %}

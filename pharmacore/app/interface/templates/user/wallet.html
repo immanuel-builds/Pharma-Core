@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Header Section -->
+<div style="margin-bottom: 40px;">
+  <h2 style="font-size: 32px;">Digital Wallet</h2>
+  <p style="color: var(--on-surface-variant); margin-top: 8px;">Manage your professional clinic funds, refunds, and payment methods.</p>
+</div>
+
+<!-- Bento Grid Layout -->
+<div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px;">
+  
+  <!-- Main Balance Card -->
+  <div class="card" style="grid-column: span 8; padding: 40px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; border-color: var(--outline-variant);">
+    <!-- Abstract Decoration -->
+    <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: var(--primary); opacity: 0.05; border-radius: 50%; filter: blur(40px);"></div>
+    
+    <div style="position: relative; z-index: 10;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <p class="label-bold" style="margin-bottom: 8px;">Available Clinical Credits</p>
+          <h3 style="font-size: 56px; color: var(--on-surface); font-weight: 600; font-family: var(--font-display);">$12,482.<span style="color: var(--outline); font-size: 32px;">50</span></h3>
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <button class="btn-primary" style="display: flex; align-items: center; gap: 8px;">
+            <span class="material-symbols-outlined" style="font-size: 18px;">add</span> Add Funds
+          </button>
+          <button class="btn-primary" style="background: white; border: 1px solid var(--outline-variant); color: var(--on-surface); display: flex; align-items: center; gap: 8px;">
+            <span class="material-symbols-outlined" style="font-size: 18px;">account_balance</span> Withdraw
+          </button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 64px;">
+        <div>
+          <p class="label-bold" style="margin-bottom: 4px;">Monthly Spending</p>
+          <p style="font-size: 20px; font-weight: 600;">$4,290.00</p>
+          <div style="width: 100%; height: 4px; background: #f1f5f9; border-radius: 100px; margin-top: 12px; overflow: hidden;">
+            <div style="width: 65%; height: 100%; background: var(--primary);"></div>
+          </div>
+        </div>
+        <div>
+          <p class="label-bold" style="margin-bottom: 4px;">Pending Refunds</p>
+          <p style="font-size: 20px; font-weight: 600;">$842.15</p>
+          <div style="width: 100%; height: 4px; background: #f1f5f9; border-radius: 100px; margin-top: 12px; overflow: hidden;">
+            <div style="width: 25%; height: 100%; background: var(--secondary);"></div>
+          </div>
+        </div>
+        <div>
+          <p class="label-bold" style="margin-bottom: 4px;">Auto-Replenish</p>
+          <div style="display: flex; align-items: center; gap: 12px; margin-top: 8px;">
+            <div style="width: 36px; height: 20px; background: var(--primary); border-radius: 100px; position: relative;">
+               <div style="position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; background: white; border-radius: 50%;"></div>
+            </div>
+            <span style="font-size: 14px; font-weight: 600; color: var(--primary);">Active</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Methods -->
+  <div class="card" style="grid-column: span 4; padding: 0; display: flex; flex-direction: column;">
+    <div style="padding: 20px 24px; border-bottom: 1px solid var(--outline-variant); display: flex; justify-content: space-between; align-items: center;">
+      <h4 style="font-size: 16px; font-weight: 700;">Saved Methods</h4>
+      <button style="background: none; border: none; color: var(--primary); font-size: 11px; font-weight: 800; cursor: pointer;">MANAGE</button>
+    </div>
+    
+    <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px; flex-grow: 1;">
+      <div style="padding: 16px; border: 1px solid #f1f5f9; background: #f8fafc; border-radius: 12px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 48px; height: 32px; background: #0b1c30; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: white; font-size: 10px; font-weight: 900;">VISA</div>
+          <div>
+            <p style="font-size: 13px; font-weight: 700;">Visa Corporate</p>
+            <p style="font-size: 11px; color: var(--outline);">•••• 4421</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined" style="color: var(--secondary); font-size: 20px;">check_circle</span>
+      </div>
+      
+      <button style="width: 100%; border: 2px dashed var(--outline-variant); background: none; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; color: var(--outline);">
+        <span class="material-symbols-outlined">add_card</span>
+        <span class="label-bold">Add New Method</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Transaction Ledger (Bottom Wide) -->
+  <div class="card" style="grid-column: span 12; padding: 0; overflow: hidden;">
+    <div style="padding: 20px 24px; border-bottom: 1px solid var(--outline-variant); display: flex; justify-content: space-between; align-items: center;">
+      <h4 style="font-size: 16px; font-weight: 700;">Transaction Ledger</h4>
+      <div style="display: flex; gap: 16px; align-items: center;">
+         <span class="label-bold" style="color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px;">All</span>
+         <span class="label-bold">Purchases</span>
+         <span class="label-bold">Refunds</span>
+      </div>
+    </div>
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead style="background: #f8fafc;">
+        <tr style="border-bottom: 1px solid var(--outline-variant);">
+          <th class="label-bold" style="padding: 16px 24px;">Transaction ID</th>
+          <th class="label-bold" style="padding: 16px 24px;">Date & Time</th>
+          <th class="label-bold" style="padding: 16px 24px;">Entity</th>
+          <th class="label-bold" style="padding: 16px 24px;">Status</th>
+          <th class="label-bold" style="padding: 16px 24px; text-align: right;">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for id, date, entity, status, amt, color in [
+          ('#TXN-82910', 'Oct 24, 09:42 AM', 'Global Pharma Hub', 'Completed', '-$2,140.00', 'var(--on-surface)'),
+          ('#TXN-82894', 'Oct 23, 02:15 PM', 'Patient Refund', 'Refunded', '+$125.50', 'var(--secondary)')
+        ] %}
+        <tr style="border-bottom: 1px solid #f1f5f9;">
+          <td style="padding: 16px 24px; font-size: 13px; font-weight: 700;">{{ id }}</td>
+          <td style="padding: 16px 24px; font-size: 13px; color: var(--on-surface-variant);">{{ date }}</td>
+          <td style="padding: 16px 24px; font-size: 13px; font-weight: 600;">{{ entity }}</td>
+          <td style="padding: 16px 24px;">
+            <span style="background: #f1f5f9; padding: 4px 12px; border-radius: 8px; font-size: 11px; font-weight: 700;">{{ status }}</span>
+          </td>
+          <td style="padding: 16px 24px; text-align: right; font-weight: 800; color: {{ color }};">{{ amt }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

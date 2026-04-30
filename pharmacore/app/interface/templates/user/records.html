@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Header -->
+<div style="margin-bottom: 40px; display: flex; justify-content: space-between; align-items: flex-end;">
+  <div>
+    <h2 style="font-size: 32px;">Health Records Vault</h2>
+    <p style="color: var(--on-surface-variant); margin-top: 8px;">Manage and monitor verified clinical documentation and patient history.</p>
+  </div>
+  <button class="btn-primary" style="display: flex; align-items: center; gap: 8px;">
+    <span class="material-symbols-outlined" style="font-size: 18px;">add</span> Upload Record
+  </button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px;">
+  
+  <!-- Left: Document Table -->
+  <div style="grid-column: span 8; display: flex; flex-direction: column; gap: 24px;">
+    
+    <!-- Filters -->
+    <div class="card" style="padding: 12px 24px; display: flex; gap: 12px; align-items: center;">
+      <button class="btn-primary" style="padding: 8px 16px; font-size: 13px;">All Documents</button>
+      <button class="btn-primary" style="background: transparent; color: var(--on-surface-variant); padding: 8px 16px; font-size: 13px;">Lab Results</button>
+      <button class="btn-primary" style="background: transparent; color: var(--on-surface-variant); padding: 8px 16px; font-size: 13px;">Vaccinations</button>
+      <div style="margin-left: auto; display: flex; gap: 8px;">
+        <span class="material-symbols-outlined" style="color: var(--outline); cursor: pointer;">filter_list</span>
+        <span class="material-symbols-outlined" style="color: var(--outline); cursor: pointer;">sort</span>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead style="background: #f8fafc;">
+          <tr style="border-bottom: 1px solid var(--outline-variant);">
+            <th class="label-bold" style="padding: 16px 24px;">Document Name</th>
+            <th class="label-bold" style="padding: 16px 24px;">Category</th>
+            <th class="label-bold" style="padding: 16px 24px;">Status</th>
+            <th class="label-bold" style="padding: 16px 24px;"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for name, meta, cat, status in [
+            ('Annual Lipid Profile', '2.4 MB • PDF', 'LAB TEST', 'VERIFIED'),
+            ('COVID-19 Booster #2', 'Verified Cert', 'VACCINATION', 'VERIFIED'),
+            ('Cardiology Referral', '1.1 MB • PDF', 'CLINICAL NOTE', 'PENDING')
+          ] %}
+          <tr style="border-bottom: 1px solid #f1f5f9;">
+            <td style="padding: 20px 24px;">
+              <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="width: 40px; height: 40px; border-radius: 8px; background: #fef2f2; color: #ef4444; display: flex; align-items: center; justify-content: center;">
+                  <span class="material-symbols-outlined" style="font-size: 20px;">picture_as_pdf</span>
+                </div>
+                <div>
+                  <p style="font-size: 14px; font-weight: 700;">{{ name }}</p>
+                  <p style="font-size: 11px; color: var(--outline);">{{ meta }}</p>
+                </div>
+              </div>
+            </td>
+            <td style="padding: 20px 24px;">
+              <span style="background: #eff6ff; color: var(--primary); font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 100px;">{{ cat }}</span>
+            </td>
+            <td style="padding: 20px 24px;">
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: {{ 'var(--secondary)' if status == 'VERIFIED' else 'var(--outline)' }};">
+                <span class="material-symbols-outlined" style="font-size: 14px;">{{ 'verified' if status == 'VERIFIED' else 'history' }}</span>
+                {{ status }}
+              </div>
+            </td>
+            <td style="padding: 20px 24px; text-align: right;">
+              <span class="material-symbols-outlined" style="color: var(--outline); cursor: pointer;">more_vert</span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Right: Vitals & Snapshot -->
+  <div style="grid-column: span 4; display: flex; flex-direction: column; gap: 24px;">
+    <div class="card">
+      <h3 style="font-size: 18px; margin-bottom: 24px;">Vitals Snapshot</h3>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div style="background: #eff6ff; padding: 16px; border-radius: 12px;">
+          <p class="label-bold" style="color: var(--primary); margin-bottom: 4px;">BP</p>
+          <p style="font-size: 22px; font-weight: 800; color: #1e3a8a;">120/80</p>
+          <p style="font-size: 10px; color: var(--primary); margin-top: 4px;">Normal</p>
+        </div>
+        <div style="background: #ecfdf5; padding: 16px; border-radius: 12px;">
+          <p class="label-bold" style="color: var(--secondary); margin-bottom: 4px;">Heart</p>
+          <p style="font-size: 22px; font-weight: 800; color: #064e3b;">72 bpm</p>
+          <p style="font-size: 10px; color: var(--secondary); margin-top: 4px;">Healthy</p>
+        </div>
+        <div style="background: #fff7ed; padding: 16px; border-radius: 12px;">
+          <p class="label-bold" style="color: #c2410c; margin-bottom: 4px;">Glucose</p>
+          <p style="font-size: 22px; font-weight: 800; color: #7c2d12;">94 mg/dL</p>
+        </div>
+        <div style="background: #f5f3ff; padding: 16px; border-radius: 12px;">
+          <p class="label-bold" style="color: #6d28d9; margin-bottom: 4px;">Weight</p>
+          <p style="font-size: 22px; font-weight: 800; color: #4c1d95;">74 kg</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Promo -->
+    <div style="position: relative; border-radius: 16px; overflow: hidden; height: 240px;">
+       <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjw_HhELbeiO7Fzm8yWKwZ9Zt6Kz9HRWNIyHawy7EVDcm3ifnwebms3vqJzSbgjzPUa1guHu9Xg0NtCoGzJlbkmilIDuQ9JUkKRWtWp9P_Y2_BP0o3lNXToWaTtqbRzymG6ivHewUgx0IkFlG-a35qARpAN6fiNCL-TZEZB0SWKpbzm5H8ruHz-f4QPeP9gIWEN3xWN2eLjx0GWcQa_QbpSDEdROOkKrk75j36TNwke6ie8cpEQJuyKQy8_BC__UvLPn-5ER7v0Uk" style="width: 100%; height: 100%; object-fit: cover;">
+       <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 24px; display: flex; flex-direction: column; justify-content: flex-end;">
+         <p class="label-bold" style="color: white; margin-bottom: 8px;">Vault Security</p>
+         <h4 style="color: white; font-size: 18px; font-weight: 700;">Enterprise Encryption</h4>
+         <p style="color: rgba(255,255,255,0.7); font-size: 12px; margin-top: 4px;">Your data is protected by 256-bit SSL encryption.</p>
+       </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-mesh" style="padding: 80px 0 60px;">
+  <div class="container">
+    <span class="section-label">Central Intelligence</span>
+    <h1 style="font-size: 56px;">Your <span class="text-gradient">Dashboard</span></h1>
+    <p>Real-time analytics, recent inquiries, and system health monitoring.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px;">
+    
+    <!-- Main Ledger -->
+    <section>
+      <div class="panel" style="background: var(--bg-surface); padding: 40px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+          <h3 style="font-family: var(--font-display); font-size: 24px;">Recent Search Activity</h3>
+          <span style="font-size: 12px; color: var(--accent-green); font-weight: 800;">● SYSTEM LIVE</span>
+        </div>
+
+        <div class="search-container" style="margin-bottom: 40px;">
+          <form class="search" action="{{ url_for('main.search') }}" method="get" style="display: contents;">
+            <input id="dashboard-search-input" class="search-input" name="q" placeholder="Search a new substance..." autocomplete="off">
+            <ul id="suggestions" class="suggestions" style="top: 100%; margin-top: 12px; border-radius: 20px; box-shadow: var(--shadow-lg);"></ul>
+          </form>
+        </div>
+
+        <div id="recent-pills" style="display: flex; flex-wrap: wrap; gap: 12px;">
+          {% if recent_drugs %}
+            {% for drug in recent_drugs %}
+              <a href="{{ url_for('drug.detail', name=drug) }}" class="risk-pill" style="text-decoration: none; background: rgba(255,255,255,0.05); color: var(--text-primary); padding: 10px 20px; border: 1px solid var(--border); transition: all 0.3s ease;">
+                {{ drug }}
+              </a>
+            {% endfor %}
+          {% else %}
+            <div style="color: var(--text-muted); font-size: 14px; font-style: italic;">No recent searches in this session.</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
+        <div class="panel" style="padding: 32px;">
+          <span class="section-label" style="font-size: 10px;">Interactions</span>
+          <h4 style="margin: 8px 0;">Safety Checker</h4>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">Analyze clinical metabolic overlap.</p>
+          <a href="{{ url_for('interactions.page') }}" style="color: var(--accent-blue); text-decoration: none; font-weight: 800; font-size: 12px;">LAUNCH ENGINE →</a>
+        </div>
+        <div class="panel" style="padding: 32px;">
+          <span class="section-label" style="font-size: 10px;">Marketplace</span>
+          <h4 style="margin: 8px 0;">Pharmacore Store</h4>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">Browse curated health essentials.</p>
+          <a href="{{ url_for('store.index') }}" style="color: var(--accent-blue); text-decoration: none; font-weight: 800; font-size: 12px;">ENTER MARKET →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side Intelligence -->
+    <aside>
+      <div class="panel" style="padding: 32px; background: linear-gradient(135deg, rgba(79, 140, 255, 0.05) 0%, transparent 100%);">
+        <h4 style="margin-bottom: 24px; font-family: var(--font-display);">System Status</h4>
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div style="display: flex; justify-content: space-between; font-size: 13px;">
+            <span style="color: var(--text-muted);">Database Index</span>
+            <span style="font-weight: 700;">V1.4 Stable</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px;">
+            <span style="color: var(--text-muted);">Cache Layer</span>
+            <span style="color: var(--accent-green); font-weight: 700;">ACTIVE</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px;">
+            <span style="color: var(--text-muted);">Risk Engine</span>
+            <span style="color: var(--accent-green); font-weight: 700;">OPERATIONAL</span>
+          </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 32px 0;">
+
+        <div style="padding: 24px; border-radius: 16px; background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.1);">
+          <span style="color: var(--accent-red); font-weight: 800; font-size: 11px; text-transform: uppercase;">Medical Warning</span>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px; line-height: 1.6;">Information provided is for clinical reference only. Always consult a professional before starting new medication.</p>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const input = document.getElementById("dashboard-search-input");
+  const suggestions = document.getElementById("suggestions");
+
+  input.addEventListener("input", async () => {
+    const query = input.value.trim();
+    if (query.length < 2) {
+      suggestions.innerHTML = "";
+      suggestions.classList.remove("active");
+      return;
+    }
+
+    try {
+      const response = await fetch(`/search/suggest?q=${encodeURIComponent(query)}`);
+      const payload = await response.json();
+      const rows = (payload.data && payload.data.suggestions) || [];
+      
+      const highlight = (text, q) => {
+        const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(${escaped})`, "gi");
+        return text.replace(regex, "<strong>$1</strong>");
+      };
+
+      suggestions.innerHTML = rows.map((row) => (
+        `<li>
+          <a href="/drug/${encodeURIComponent(row.name)}" style="display:flex; justify-content:space-between; padding:16px; text-decoration:none; color:inherit; border-bottom: 1px solid var(--border);">
+            <span class="name">${highlight(row.name, query)}</span>
+            <span style="font-size:10px; padding:4px 8px; background:var(--bg-deep); border-radius:4px; color:var(--text-muted);">${row.label}</span>
+          </a>
+        </li>`
+      )).join("");
+      suggestions.classList.toggle("active", rows.length > 0);
+    } catch (e) {
+      console.error("Suggestion error:", e);
+    }
+  });
+
+  anime({
+    targets: '.panel, .hero-mesh > *',
+    opacity: [0, 1],
+    translateY: [20, 0],
+    delay: anime.stagger(100),
+    duration: 1000,
+    easing: 'easeOutExpo'
+  });
+</script>
+{% endblock %}

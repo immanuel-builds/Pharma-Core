@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="drug-profile">
+  {% if res.status == "ok" or res.status == "partial" %}
+  <header class="profile-header">
+    <div class="drug-identity">
+      {% if res.data.drug.image_url %}
+        <img src="{{ res.data.drug.image_url }}" alt="{{ res.data.drug.name }}" class="drug-img" />
+      {% else %}
+        <div class="drug-img placeholder" style="font-size: 32px; color: var(--accent-blue);">💊</div>
+      {% endif %}
+      <div class="title-group">
+        <h1 style="font-size: 48px; margin: 0; line-height: 1;">{{ res.data.drug.name }}</h1>
+        <div class="risk-badge {{ res.data.risk_level }}" style="margin-top: 12px;">{{ res.data.risk_level|upper }} RISK PROFILE</div>
+      </div>
+    </div>
+    <div class="pill" style="background: var(--bg-surface); border: 1px solid var(--border); padding: 8px 16px; border-radius: 99px; font-weight: 600; color: var(--accent-blue);">{{ res.data.drug.drug_class }}</div>
+  </header>
+
+  {% if res.status == "partial" %}
+    <div class="card danger" style="margin-bottom: 32px; background: rgba(239, 68, 68, 0.05); color: var(--accent-red); border: 1px solid rgba(239, 68, 68, 0.2);">
+      ⚠ <strong>Partial Data Profile</strong> — This record has missing clinical fields. Interpret with caution.
+    </div>
+  {% endif %}
+
+  <section class="panel">
+    <div class="section-title" style="margin-bottom: 24px; color: var(--accent-blue);">Risk Explanation</div>
+    <div class="explanation-grid">
+      {% for risk in res.data.risk_summary %}
+        <div class="explanation-card">
+          <div>
+            <span class="exp-label">What happens</span>
+            <p style="font-weight: 600; font-size: 17px; margin: 4px 0 12px;">{{ risk.what }}</p>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,0.05);">
+            <div>
+              <span class="exp-label">Why</span>
+              <p style="font-size: 14px; color: #475569;">{{ risk.why }}</p>
+            </div>
+            <div>
+              <span class="exp-label">What to do</span>
+              <p style="font-size: 14px; color: #475569;">{{ risk.do }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="dashboard-grid" style="margin-top: 32px;">
+    <section class="panel">
+      <div class="section-title" style="margin-bottom: 20px; color: var(--accent-blue);">Clinical Insights</div>
+      <div class="grid" style="grid-template-columns: 1fr;">
+        {% for insight in res.data.insights %}
+          <div class="card" style="padding: 16px; display: flex; align-items: flex-start; gap: 12px;">
+            <div style="font-size: 18px;">🧠</div>
+            <div style="font-weight: 500; font-size: 15px;">{{ insight }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title" style="margin-bottom: 20px; color: var(--accent-blue);">Core Pharmacology</div>
+      <dl class="kv">
+        <div>
+          <dt>Mechanism</dt>
+          <dd>{{ res.data.drug.mechanism_of_action or "Not recorded" }}</dd>
+        </div>
+        <div>
+          <dt>Half-life</dt>
+          <dd>{{ res.data.drug.half_life_hours or "?" }} hours</dd>
+        </div>
+        <div>
+          <dt>Metabolism</dt>
+          <dd>{{ res.data.drug.metabolism or "Not recorded" }}</dd>
+        </div>
+        <div>
+          <dt>Excretion</dt>
+          <dd>{{ res.data.drug.excretion or "Not recorded" }}</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top: 32px;">
+    <div class="section-title" style="margin-bottom: 20px; color: var(--accent-blue);">Safety & Toxicity</div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title" style="font-size: 14px; text-transform: uppercase; color: var(--accent-orange);">Side Effects</div>
+        <p style="font-size: 15px; color: #475569;">{{ res.data.drug.common_side_effects or "None recorded" }}</p>
+      </div>
+      <div class="card">
+        <div class="card-title" style="font-size: 14px; text-transform: uppercase; color: var(--accent-red);">Serious Adverse Effects</div>
+        <p style="font-size: 15px; color: #475569;">{{ res.data.drug.serious_adverse_effects or "None recorded" }}</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="panel" style="margin-top: 40px; padding: 20px; background: rgba(255,255,255,0.02);">
+    <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted);">
+      <div>Source: <strong style="color: white;">{{ res.meta.source|upper }}</strong></div>
+      <div>Confidence: <strong class="risk-{{ res.meta.confidence }}">{{ res.meta.confidence|upper }}</strong></div>
+      <div>Version: <strong style="color: white;">{{ res.data.drug.data_version }}</strong></div>
+    </div>
+  </footer>
+
+  {% elif res.status == "not_found" %}
+    <div class="hero" style="background: var(--bg-surface);">
+      <h1>Drug Not Found</h1>
+      <p>{{ res.note }}</p>
+      <a href="{{ url_for('main.home') }}" class="btn" style="background: var(--accent-blue); color: white;">Return to Dashboard</a>
+    </div>
+  {% else %}
+    <div class="hero" style="background: var(--accent-red);">
+      <h1>System Error</h1>
+      <p>{{ res.note or "Please try again." }}</p>
+    </div>
+  {% endif %}
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  anime({
+    targets: '.profile-header, .panel, .card',
+    opacity: [0, 1],
+    translateY: [20, 0],
+    delay: anime.stagger(80),
+    duration: 800,
+    easing: 'easeOutQuad'
+  });
+</script>
+{% endblock %}

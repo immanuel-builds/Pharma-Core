@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+{% if res.status == "ok" or res.status == "partial" %}
+  {% set product = res.data.product %}
+  {% set profile = res.data.drug_profile %}
+
+  <div class="product-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 40px;">
+    
+    <!-- Image Gallery (Simulated) -->
+    <div class="gallery">
+      <div class="panel" style="height: 400px; display: flex; align-items: center; justify-content: center; font-size: 120px; background: #f8fafc; margin-bottom: 20px;">
+        {{ "💊" if product.category == "Prescription" else "🧴" if product.category == "Skincare" else "🥦" if product.category == "Vitamins" else "🌡️" if product.category == "Devices" else "📦" }}
+      </div>
+      <div class="grid" style="grid-template-columns: repeat(4, 1fr); gap: 16px;">
+        <div class="panel" style="height: 80px; background: var(--bg-surface); opacity: 0.5;"></div>
+        <div class="panel" style="height: 80px; background: var(--bg-surface); opacity: 0.5;"></div>
+        <div class="panel" style="height: 80px; background: var(--bg-surface); opacity: 0.5;"></div>
+        <div class="panel" style="height: 80px; background: var(--bg-surface); opacity: 0.5;"></div>
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="details">
+      <div style="font-size: 14px; color: var(--accent-blue); font-weight: 800; text-transform: uppercase; margin-bottom: 12px;">{{ product.category }} • {{ product.sub_category or 'General' }}</div>
+      <h1 style="font-size: 48px; margin: 0 0 16px 0; line-height: 1.1;">{{ product.brand_name }}</h1>
+      
+      <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 32px;">
+        <div style="font-size: 36px; font-weight: 800;">₹{{ "{:,.2f}".format(product.price_inr) }}</div>
+        <div class="risk-badge {{ product.status }}" style="padding: 4px 12px; font-size: 11px;">
+          {{ product.status|replace('_', ' ')|upper }}
+        </div>
+      </div>
+
+      <p style="font-size: 18px; color: var(--text-muted); line-height: 1.6; margin-bottom: 40px;">
+        {{ product.description or "No description available for this product yet." }}
+      </p>
+
+      <div class="panel" style="background: var(--bg-surface); margin-bottom: 40px; padding: 32px;">
+        <div style="display: flex; gap: 16px;">
+          <input type="number" value="1" min="1" style="width: 80px; padding: 16px; border-radius: 12px; background: var(--bg-dark); color: white; border: 1px solid var(--border); font-weight: 700; text-align: center;">
+          
+          {% if product.status == 'in_stock' %}
+            <button class="btn" style="flex: 1; background: var(--accent-blue); color: white; font-weight: 700; font-size: 18px; border: none; border-radius: 12px; cursor: pointer;">Add to Cart</button>
+          {% elif product.status == 'pre_order' %}
+            <button class="btn" style="flex: 1; background: var(--bg-dark); border: 2px solid var(--accent-blue); color: var(--accent-blue); font-weight: 700; font-size: 18px; border-radius: 12px; cursor: pointer;">Pre-Book Now</button>
+          {% else %}
+            <button class="btn" disabled style="flex: 1; background: var(--border); color: var(--text-muted); font-weight: 700; font-size: 18px; border-radius: 12px; cursor: not-allowed;">Notify Me When Available</button>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Location/Delivery Info -->
+      <div class="panel" style="background: rgba(255,255,255,0.03); border-style: dashed;">
+        <div style="display: flex; align-items: center; gap: 12px; color: var(--text-muted);">
+          <span>📍</span>
+          <span>Delivering to <strong>{{ location_res.data.city or 'Not set' }}</strong> ({{ location_res.data.pincode or 'Pincode needed' }})</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scientific Insights Tab (The USP) -->
+  {% if profile and (profile.status == "ok" or profile.status == "partial") %}
+  <section class="science-context panel" style="margin-top: 60px; border-top: 4px solid var(--accent-blue);">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px;">
+      <div>
+        <h2 style="margin: 0 0 8px 0; font-size: 32px;">Pharmacological Profile</h2>
+        <p class="muted">Scientific intelligence layer for clinical transparency.</p>
+      </div>
+      <div class="risk-badge {{ profile.data.risk_level }}" style="padding: 12px 24px; font-size: 16px;">{{ profile.data.risk_level|upper }} RISK</div>
+    </div>
+
+    <div class="grid">
+      <div class="explanation-card">
+        <span class="exp-label">Mechanism of Action</span>
+        <div class="card-body" style="color: var(--text-primary);">{{ profile.data.drug.mechanism_of_action }}</div>
+      </div>
+      <div class="explanation-card warning">
+        <span class="exp-label">Clinical Risk Summary</span>
+        <ul style="padding-left: 18px; margin: 8px 0; color: var(--text-primary);">
+          {% for item in profile.data.risk_summary %}
+            <li style="margin-bottom: 8px;">{{ item.what }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px; display: flex; justify-content: center;">
+      <a href="{{ url_for('drug.detail', name=profile.data.drug.name) }}" class="btn" style="background: var(--bg-dark); border: 1px solid var(--border); padding: 12px 32px; font-size: 14px;">View Full Substance Map →</a>
+    </div>
+  </section>
+  {% endif %}
+
+{% elif res.status == "not_found" %}
+  <section class="hero">
+    <h1>Product Not Found</h1>
+    <p>The product you are looking for does not exist in our current catalog.</p>
+    <a href="{{ url_for('store.index') }}" class="btn">Return to Store</a>
+  </section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+  anime({
+    targets: '.gallery, .details > *, .science-context',
+    opacity: [0, 1],
+    translateY: [30, 0],
+    delay: anime.stagger(100),
+    duration: 800,
+    easing: 'easeOutQuad'
+  });
+</script>
+{% endblock %}
